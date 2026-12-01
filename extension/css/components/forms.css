@@ -1,0 +1,273 @@
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.controls.single-col {
+  grid-template-columns: 1fr;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.row-actions .btn {
+  flex: 1;
+}
+
+.btn {
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn.full-width {
+  width: 100%;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--color-surface-sage);
+  border-color: var(--color-text-muted);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn.secondary {
+  background: var(--color-surface-sage);
+}
+
+.btn.secondary:hover:not(:disabled) {
+  background: var(--color-surface-sage-hover);
+}
+
+.btn.danger-outline {
+  color: var(--color-rose-text);
+  border-color: var(--color-error-border);
+}
+
+.btn.danger-outline:hover:not(:disabled) {
+  background: var(--color-error-bg);
+}
+
+.btn.danger-outline.confirming {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.btn.small {
+  padding: 5px 10px;
+  font-size: 11.5px;
+}
+
+/* Action cards with helper descriptions */
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.action-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 9px 10px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.action-help {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+
+.file-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 14px;
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.file-picker:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.file-picker-title {
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--color-text-strong);
+}
+
+.file-picker-sub {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.file-picker input {
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+}
+
+.next-inline-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  color: var(--color-text-strong);
+}
+
+/* Export Checklist & Options */
+.checklist-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 10px 13px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.checklist-title {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-text-strong);
+  margin-bottom: 6px;
+}
+
+.checklist-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 12px;
+}
+
+.chk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--color-text-body);
+  line-height: 1.35;
+}
+
+.chk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  margin-top: 4px;
+  flex-shrink: 0;
+  background: var(--color-border-strong);
+}
+
+.chk-item.is-done .chk-dot { background: var(--color-success-text); }
+.chk-item.is-done { color: var(--color-success-text); font-weight: 500; }
+.chk-item.is-warn .chk-dot { background: var(--color-amber-pill); }
+.chk-item.is-warn { color: var(--color-amber-text); }
+
+.export-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.export-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.export-card.is-recommended {
+  border-color: var(--color-primary);
+  background: #fbfdfb;
+}
+
+.export-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.export-card-title {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-strong);
+  margin-bottom: 4px;
+}
+
+.export-card-desc {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--color-text-body);
+  line-height: 1.4;
+}
+
+.rec-tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}

@@ -1,0 +1,53 @@
+:root {
+  /* Forest Green & Warm Ivory Palette */
+  --color-primary: #1b4d3e;
+  --color-primary-hover: #143b2f;
+  --color-primary-soft: #e6efe9;
+
+  --color-bg: #f7f7f2;
+  --color-surface: #ffffff;
+  --color-surface-sage: #eef2ed;
+  --color-surface-sage-hover: #e3eae2;
+
+  --color-text: #1f2924;
+  --color-text-strong: #121a16;
+  --color-text-body: #334039;
+  --color-text-muted: #5b6961;
+
+  --color-border: #d5ddd6;
+  --color-border-strong: #b9c6bb;
+
+  /* Semantic Accents (restrained) */
+  --color-success-text: #1f5e3b;
+  --color-success-bg: #edf7f1;
+  --color-success-border: #c1dfc9;
+
+  --color-blue-text: #1e4b7a;
+  --color-blue-bg: #eaf1f8;
+
+  --color-amber-text: #92580a;
+  --color-amber-bg: #fbf3e2;
+  --color-amber-border: #ebd2a0;
+  --color-amber-pill: #b4690e;
+
+  --color-rose-text: #9f323b;
+  --color-error-bg: #fdf2f2;
+  --color-error-text: #962d35;
+  --color-error-border: #efc8c8;
+  --color-danger: #b4343c;
+
+  /* Typography */
+  --font-serif: "Merriweather", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+
+  /* Spacing & Shape */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-card: 0 1px 2px rgba(18, 26, 22, 0.04);
+}

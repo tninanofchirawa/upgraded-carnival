@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<!--
+  WhatsApp Participant Manager — Complete User Manual
+  Developed by Timothy
+  Built by God's grace, and to the glory of Jesus Christ.
+  License: MIT License (Copyright (c) 2026 Timothy)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Participant Manager — Complete User Manual</title>
+  <style>
+    :root {
+      --primary: #1b4d3e;
+      --primary-dark: #143b2f;
+      --primary-soft: #e6efe9;
+      --bg: #f7f7f2;
+      --surface: #ffffff;
+      --sage: #eef2ed;
+      --text: #1f2924;
+      --text-strong: #121a16;
+      --text-body: #334039;
+      --text-muted: #5b6961;
+      --border: #d5ddd6;
+      --border-strong: #b9c6bb;
+      --amber-bg: #fbf3e2;
+      --amber-border: #d9a74a;
+      --amber-text: #7a4805;
+      --rose-bg: #fdf2f2;
+      --rose-border: #e3a8ad;
+      --rose-text: #8c232c;
+      --green-bg: #edf7f1;
+      --green-border: #a6d4b5;
+      --green-text: #185232;
+      --dedication-purple: #6f42c1;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* Top Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 24px;
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(18, 26, 22, 0.16);
+    }
+
+    .topbar-brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .topbar-sub {
+      font-size: 12px;
+      color: #d7e8dd;
+    }
+
+    .btn-print {
+      padding: 9px 18px;
+      background: #ffffff;
+      color: var(--primary);
+      border: 2px solid #ffffff;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-print:hover {
+      background: var(--primary-soft);
+    }
+
+    .btn-print:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    /* Layout: Sidebar TOC + Main Content */
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 28px;
+      padding: 24px 24px 56px;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 14px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    .toc-title {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin: 0 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 5px 8px;
+      border-radius: 5px;
+      font-size: 13px;
+      color: var(--text-body);
+      text-decoration: none;
+      line-height: 1.35;
+    }
+
+    .toc a:hover {
+      background: var(--sage);
+      color: var(--primary);
+    }
+
+    .manual-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 44px;
+      min-width: 0;
+    }
+
+    .doc-header {
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--primary-soft);
+      margin-bottom: 28px;
+    }
+
+    /* Purple Dedication Tag */
+    .dedication-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dedication-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--dedication-purple);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1;
+      padding: 3px 6px;
+      border-radius: 4px;
+    }
+
+    .dedication-text {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .dedication-text strong {
+      color: var(--text-strong);
+      font-weight: 700;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.25;
+      color: var(--text-strong);
+      margin: 0 0 8px;
+    }
+
+    .doc-lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    section {
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--primary);
+      margin: 32px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--primary-soft);
+      scroll-margin-top: 76px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--text-strong);
+      margin: 22px 0 8px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text-body);
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+      color: var(--text-body);
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      background: var(--sage);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-strong);
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--text-strong);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .callout.tip {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+    .callout.tip .callout-title { color: var(--green-text); }
+
+    .callout.warning {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+    .callout.warning .callout-title { color: var(--amber-text); }
+
+    .callout.danger {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+    }
+    .callout.danger .callout-title { color: var(--rose-text); }
+
+    .analogy {
+      margin: 14px 0;
+      padding: 12px 16px;
+      background: #ffffff;
+      border-left: 4px solid var(--primary);
+      font-style: italic;
+      color: var(--text-strong);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 13.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--sage);
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+
+    /* Diagrams */
+    .diagram-box {
+      margin: 18px 0;
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* License pre block */
+    pre.license-text {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      white-space: pre-wrap;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Footer */
+    .manual-footer {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      padding: 0 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .manual-footer p {
+      margin: 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Responsive mobile/tablet */
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+      .toc {
+        position: static;
+        max-height: none;
+      }
+      .manual-content {
+        padding: 24px 20px;
+      }
+    }
+
+    /* Print / Save as PDF Styles */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+        line-height: 1.45;
+      }
+      .topbar, .toc {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+        max-width: none;
+        padding: 0;
+        margin: 0;
+      }
+      .manual-content {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .dedication-badge {
+        background-color: #6f42c1 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .manual-footer {
+        margin: 18pt 0 0;
+        padding: 0;
+        color: #333333;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .manual-footer p {
+        border-top-color: #888888;
+        color: #333333;
+      }
+      h2 {
+        color: #000000;
+        border-bottom: 1.5px solid #333333;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      h3 {
+        color: #000000;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .callout, .analogy, .diagram-box, table, pre.license-text {
+        background: #ffffff !important;
+        border-color: #888888 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .callout-title {
+        color: #000000 !important;
+      }
+      th {
+        background: #eeeeee !important;
+        color: #000000 !important;
+      }
+      a {
+        color: #000000;
+        text-decoration: underline;
+      }
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="topbar-title">WhatsApp Participant Manager &mdash; User Manual</span>
+      <span class="topbar-sub">Complete Beginner Guide for Organising Group Participants &amp; College Event Lists</span>
+    </div>
+    <button id="printManualBtn" type="button" class="btn-print">Print / Save as PDF</button>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Table of Contents">
+      <div class="toc-title">Table of Contents</div>
+      <ol>
+        <li><a href="#welcome">1. Welcome &amp; Overview</a></li>
+        <li><a href="#before-you-begin">2. Before You Begin</a></li>
+        <li><a href="#installation">3. Installation Instructions</a></li>
+        <li><a href="#four-actions">4. The Four Collection Actions</a></li>
+        <li><a href="#google-contacts">5. Google Contacts &amp; Matching</a></li>
+        <li><a href="#excel-report">6. Understanding the Excel Report</a></li>
+        <li><a href="#official-report">7. Making an Official Event Report</a></li>
+        <li><a href="#downloading">8. How to Download Reports</a></li>
+        <li><a href="#duplicates">9. Duplicates &amp; Same-Name People</a></li>
+        <li><a href="#privacy">10. Privacy &amp; Data Storage</a></li>
+        <li><a href="#troubleshooting">11. Troubleshooting</a></li>
+        <li><a href="#ownership-license">12. Ownership, Licence &amp; Responsible Use</a></li>
+        <li><a href="#whatsapp-updates">13. A Note About Future WhatsApp Updates</a></li>
+        <li><a href="#glossary">14. Glossary of Key Terms</a></li>
+      </ol>
+    </nav>
+
+    <main class="manual-content">
+      <div class="doc-header">
+        <div class="dedication-tag">
+          <span class="dedication-badge" aria-hidden="true">&#10013;</span>
+          <span class="dedication-text"> Built for the <strong>Glory of Jesus</strong> </span>
+        </div>
+        <h1>WhatsApp Participant Manager</h1>
+        <p class="doc-lead">A step-by-step user manual for collecting, organising, and exporting WhatsApp group participants on your desktop computer.</p>
+        <p style="margin: 12px 0 0; font-size: 13.5px; color: var(--text-body);">
+          <strong>Developed by Timothy</strong><br />
+          <em>Built by God&rsquo;s grace, and to the glory of Jesus Christ.</em>
+        </p>
+      </div>
+
+      <!-- SECTION 1: WELCOME -->
+      <section id="welcome">
+        <h2>1. Welcome: What is WhatsApp Participant Manager?</h2>
+        <p>
+          <strong>WhatsApp Participant Manager</strong> is a tool for the Google Chrome web browser that helps you collect and organise the list of members in a WhatsApp group.
+        </p>
+        <p>
+          It was created for faculty members, event coordinators, and organisers who need to prepare participant lists for college events, workshops, seminars, student clubs, and administrative activities—without having to copy and paste names and phone numbers one by one.
+        </p>
+
+        <h3>What problem does it solve?</h3>
+        <p>
+          When you open a large WhatsApp group on WhatsApp Web, you cannot simply select the whole member list and copy it into Excel. WhatsApp only shows a small portion of the list on screen at any moment, and people saved in your contacts appear only by name without showing their phone number. This tool helps you capture the list as you scroll and organise it into a clean Excel workbook.
+        </p>
+
+        <h3>What information can it collect?</h3>
+        <ul>
+          <li><strong>WhatsApp display names:</strong> The name shown for each member in the group list.</li>
+          <li><strong>Phone numbers (when visible):</strong> If WhatsApp shows a member's phone number on screen (usually for people not saved in your contacts), the tool records it.</li>
+          <li><strong>Secondary text (when available):</strong> Extra text shown under or beside a member's name, such as their WhatsApp "About" status line.</li>
+          <li><strong>Administrator status:</strong> Whether WhatsApp shows the <code>Group admin</code> label next to the member.</li>
+        </ul>
+
+        <div class="callout warning">
+          <span class="callout-title">Important: The tool does not automatically know every phone number</span>
+          If a member is saved in your phone's contacts, WhatsApp Web usually shows their name (such as <em>John Peter</em>) and hides their phone number. The extension cannot read a hidden number from WhatsApp. However, you can optionally import a <strong>Google Contacts CSV</strong> file so the extension can look up those missing numbers locally on your computer.
+        </div>
+
+        <h3>What is the final Excel report used for?</h3>
+        <p>
+          The final Excel workbook gives you a structured starting point—with separate sheets for all participants, participants missing phone numbers, group administrators, and items needing your review—so you can prepare attendance sheets, contact lists, or official college event reports.
+        </p>
+      </section>
+
+      <!-- SECTION 2: BEFORE YOU BEGIN -->
+      <section id="before-you-begin">
+        <h2>2. Before You Begin</h2>
+        <p>Make sure you have the following ready before starting:</p>
+        <ul>
+          <li>A <strong>desktop or laptop computer</strong> (Windows, Mac, or Linux).</li>
+          <li><strong>Google Chrome</strong> installed on your computer (other Chromium-based browsers such as Microsoft Edge or Brave also work).</li>
+          <li>An active <strong>internet connection</strong> (to open WhatsApp Web).</li>
+          <li><strong>WhatsApp Web</strong> (<code>https://web.whatsapp.com/</code>) logged in with your WhatsApp account.</li>
+          <li>Access to the <strong>WhatsApp group</strong> whose members you want to collect.</li>
+          <li>The <strong>WhatsApp Participant Manager</strong> extension installed in Chrome (see Section 3).</li>
+          <li><em>Optional:</em> A <strong>Google Contacts CSV</strong> export file if you want the tool to help find phone numbers for saved contacts.</li>
+        </ul>
+
+        <div class="callout tip">
+          <span class="callout-title">Good to know</span>
+          <ul>
+            <li>This is a <strong>Chrome desktop extension</strong>, not a mobile phone app.</li>
+            <li><strong>Google Contacts import is completely optional.</strong> You can still collect participants and download your Excel report without importing contacts, though more saved contacts may appear without phone numbers.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 3: INSTALLATION -->
+      <section id="installation">
+        <h2>3. Installation Instructions (One-Time Setup)</h2>
+        <p>
+          You only need to install the extension once on your computer. Because this extension is installed directly from the project folder rather than the Chrome Web Store, you will turn on <strong>Developer mode</strong> in Chrome.
+        </p>
+        <p>
+          <em>What is Developer mode?</em> It is simply a built-in Chrome switch that allows you to load an extension directly from a folder on your computer. Turning it on is safe for loading this folder.
+        </p>
+
+        <ol>
+          <li><strong>Download the project ZIP</strong> file to your computer.</li>
+          <li><strong>Locate the downloaded ZIP file</strong> (usually in your <em>Downloads</em> folder).</li>
+          <li><strong>Right-click</strong> the ZIP file and select <strong>Extract All...</strong> (on Windows) to unzip it into a normal folder.</li>
+          <li>Open <strong>Google Chrome</strong>.</li>
+          <li>Click the address bar at the top, type <code>chrome://extensions/</code>, and press <strong>Enter</strong>.</li>
+          <li>In the top-right corner of the Extensions page, turn ON the <strong>Developer mode</strong> toggle.</li>
+          <li>Click the <strong>Load unpacked</strong> button that appears near the top-left.</li>
+          <li>Browse to the <strong>extracted project folder</strong> you unzipped in Step 3.</li>
+          <li>Open the project folder so you can see its contents.</li>
+          <li>Select the inner <code>extension</code> folder (the folder that contains <code>manifest.json</code>).</li>
+          <li>Click <strong>Select Folder</strong>.</li>
+          <li>Look at the top-right of Chrome's toolbar and click the <strong>puzzle-piece icon</strong> (Extensions menu).</li>
+          <li>Find <strong>WhatsApp Participant Manager</strong> and click the <strong>Pin</strong> icon next to it so its green icon stays visible on your toolbar.</li>
+        </ol>
+
+        <div class="callout warning">
+          <span class="callout-title">Using a College-Managed Computer?</span>
+          Some college or institutional computers have IT policies that block <strong>Developer mode</strong> or unpacked extensions. If you see that Developer mode is greyed out or blocked, please contact your institution's IT administrator for assistance rather than trying to bypass the restriction.
+        </div>
+
+        <h3>Reloading After Updates</h3>
+        <p>Whenever you replace or update files inside the <code>extension</code> folder:</p>
+        <ol>
+          <li>Open <code>chrome://extensions/</code> in Chrome.</li>
+          <li>Click the <strong>Reload (&#x21bb;)</strong> button on the <strong>WhatsApp Participant Manager</strong> card.</li>
+          <li>Refresh your <code>https://web.whatsapp.com/</code> tab before starting a new collection.</li>
+        </ol>
+      </section>
+
+      <!-- SECTION 4: FOUR MAIN COLLECTION ACTIONS -->
+      <section id="four-actions">
+        <h2>4. Understanding the Four Main Collection Actions</h2>
+        <p>
+          Collecting participants from a WhatsApp group follows four main actions. Please note that <strong>scrolling through the entire list (Action 3)</strong> is an essential hands-on step—collection is not finished just by clicking buttons.
+        </p>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 150" width="820" height="150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of the 4 main collection actions">
+            <rect width="820" height="150" rx="10" fill="#f7f7f2" stroke="#d5ddd6" />
+            <rect x="18" y="24" width="175" height="102" rx="8" fill="#ffffff" stroke="#1b4d3e" stroke-width="1.5" />
+            <text x="32" y="48" font-size="12" font-weight="700" fill="#1b4d3e">Action 1</text>
+            <text x="32" y="68" font-size="13" font-weight="700" fill="#121a16">Open Participant List</text>
+            <text x="32" y="88" font-size="11" fill="#334039">Group &rarr; Group Info &rarr;</text>
+            <text x="32" y="104" font-size="11" fill="#334039">Click &ldquo;X members&rdquo;</text>
+
+            <text x="202" y="80" font-size="20" font-weight="700" fill="#1b4d3e">&rarr;</text>
+
+            <rect x="224" y="24" width="175" height="102" rx="8" fill="#ffffff" stroke="#1b4d3e" stroke-width="1.5" />
+            <text x="238" y="48" font-size="12" font-weight="700" fill="#1b4d3e">Action 2</text>
+            <text x="238" y="68" font-size="13" font-weight="700" fill="#121a16">Start Collection</text>
+            <text x="238" y="88" font-size="11" fill="#334039">Click Start Collecting</text>
+            <text x="238" y="104" font-size="11" fill="#334039">Participants in popup</text>
+
+            <text x="408" y="80" font-size="20" font-weight="700" fill="#b4690e">&rarr;</text>
+
+            <rect x="430" y="24" width="175" height="102" rx="8" fill="#fbf3e2" stroke="#b4690e" stroke-width="2" />
+            <text x="444" y="48" font-size="12" font-weight="700" fill="#92580a">Action 3 (Essential)</text>
+            <text x="444" y="68" font-size="13" font-weight="700" fill="#121a16">Scroll Entire List</text>
+            <text x="444" y="88" font-size="11" fill="#334039">Scroll steadily from</text>
+            <text x="444" y="104" font-size="11" fill="#334039">top to bottom</text>
+
+            <text x="614" y="80" font-size="20" font-weight="700" fill="#1b4d3e">&rarr;</text>
+
+            <rect x="636" y="24" width="166" height="102" rx="8" fill="#edf7f1" stroke="#1f5e3b" stroke-width="1.5" />
+            <text x="650" y="48" font-size="12" font-weight="700" fill="#1f5e3b">Action 4</text>
+            <text x="650" y="68" font-size="13" font-weight="700" fill="#121a16">Finish Collection</text>
+            <text x="650" y="88" font-size="11" fill="#334039">Reopen extension &amp;</text>
+            <text x="650" y="104" font-size="11" fill="#334039">click Finish &amp; Save</text>
+          </svg>
+          <div class="diagram-caption">Diagram 1: Overview of the four main collection actions.</div>
+        </div>
+
+        <h3>Action 1 &mdash; Open the participant list</h3>
+        <ol>
+          <li>Open <strong>WhatsApp Web</strong> (<code>https://web.whatsapp.com/</code>) in Google Chrome.</li>
+          <li>Click the <strong>WhatsApp group</strong> you want to collect members from.</li>
+          <li>Click the <strong>group name</strong> at the very top of the chat window to open <strong>Group Info</strong>.</li>
+          <li>Locate the member count (for example, <strong>&ldquo;120 members&rdquo;</strong>).</li>
+          <li>Click that members/participants section so the full participant list popup appears on screen.</li>
+          <li>Wait a moment until the participant names appear. <strong>Leave this list open</strong> during collection.</li>
+        </ol>
+
+        <h3>Action 2 &mdash; Start Collection</h3>
+        <ol>
+          <li>Click the <strong>WhatsApp Participant Manager</strong> icon in your Chrome toolbar.</li>
+          <li>Make sure you are on the <strong>Collection</strong> tab (it opens there by default).</li>
+          <li>Notice the status badge in the top-right: it should say <strong>Ready to collect</strong> (or <strong>Waiting for participant list</strong> if the list is not open yet).</li>
+          <li>Click <strong>Start Collecting Participants</strong>.</li>
+        </ol>
+        <p>
+          As soon as you click it, the status changes to <strong>Collecting participants</strong>, and the extension reads the members currently visible on your screen.
+        </p>
+
+        <h3>Action 3 &mdash; Scroll through the entire list</h3>
+        <p><strong>Why do we have to scroll?</strong></p>
+        <p>
+          WhatsApp Web does not place every group member into the webpage at once. To keep large groups fast, it uses a technique called <strong>virtualised scrolling</strong>.
+        </p>
+        <div class="analogy">
+          &ldquo;Imagine a long book where only a few pages are placed on your desk at a time. When you finish looking at those pages, they are replaced with the next pages. The extension can only read the pages currently placed on the desk. Scrolling allows the extension to see the next batch of participants.&rdquo;
+        </div>
+        <p>
+          In simple terms: WhatsApp displays only a small window of rows at a time. As you scroll down, older rows disappear from the page and new rows are drawn. The extension watches for these changes, records each newly visible participant, and remembers previously collected participants so they are not repeatedly added.
+        </p>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 760 220" width="760" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram illustrating virtualised scrolling">
+            <rect width="760" height="220" rx="10" fill="#f7f7f2" stroke="#d5ddd6" />
+            <rect x="24" y="20" width="290" height="180" rx="8" fill="#ffffff" stroke="#b9c6bb" />
+            <text x="38" y="42" font-size="12.5" font-weight="700" fill="#121a16">WhatsApp Participant List</text>
+            <rect x="38" y="54" width="262" height="36" rx="5" fill="#eef2ed" stroke="#d5ddd6" stroke-dasharray="4 3" />
+            <text x="50" y="76" font-size="11" fill="#5b6961">Earlier rows (removed as you scroll down)</text>
+            <rect x="38" y="96" width="262" height="54" rx="5" fill="#edf7f1" stroke="#1b4d3e" stroke-width="1.5" />
+            <text x="50" y="116" font-size="11.5" font-weight="700" fill="#1b4d3e">Visible Window (~18 rows on screen)</text>
+            <text x="50" y="135" font-size="11" fill="#334039">Extension reads these rows right now</text>
+            <rect x="38" y="156" width="262" height="34" rx="5" fill="#eef2ed" stroke="#d5ddd6" stroke-dasharray="4 3" />
+            <text x="50" y="177" font-size="11" fill="#5b6961">Upcoming rows (not loaded yet)</text>
+
+            <text x="330" y="122" font-size="22" font-weight="700" fill="#1b4d3e">&rarr;</text>
+
+            <rect x="368" y="20" width="368" height="180" rx="8" fill="#ffffff" stroke="#1b4d3e" stroke-width="1.5" />
+            <text x="384" y="44" font-size="13" font-weight="700" fill="#1b4d3e">What happens as you scroll steadily</text>
+            <text x="384" y="72" font-size="12" fill="#334039">1. New rows appear in the visible window.</text>
+            <text x="384" y="96" font-size="12" fill="#334039">2. Extension detects the new rows automatically.</text>
+            <text x="384" y="120" font-size="12" fill="#334039">3. Duplicate views of the same person are avoided.</text>
+            <text x="384" y="150" font-size="11.5" font-weight="700" fill="#92580a">Fast scrolling skips rows before WhatsApp draws them!</text>
+          </svg>
+          <div class="diagram-caption">Diagram 2: How virtualised scrolling works inside WhatsApp Web.</div>
+        </div>
+
+        <p><strong>Exact scrolling instructions:</strong></p>
+        <ol>
+          <li>Make sure you are at the <strong>top</strong> of the participant list.</li>
+          <li>Return to the WhatsApp window after pressing <strong>Start Collecting Participants</strong>. (Chrome automatically closes the extension popup when you click elsewhere; this is completely normal.)</li>
+          <li>Place your mouse pointer over the participant list.</li>
+          <li>Scroll down <strong>gradually</strong> using your mouse wheel or laptop trackpad.</li>
+          <li>Allow each section of names to appear clearly before scrolling further, and pause briefly if the list is still loading.</li>
+          <li>You can reopen the extension icon anytime to watch the collected count go up.</li>
+          <li>Continue scrolling steadily until you reach the very <strong>bottom</strong> of the list.</li>
+          <li>Keep the participant list open the whole time.</li>
+        </ol>
+
+        <p><strong>What NOT to do while collecting:</strong></p>
+        <ul>
+          <li><strong>Do not</strong> drag the scrollbar rapidly from top to bottom.</li>
+          <li><strong>Do not</strong> jump directly to the bottom. (WhatsApp may skip rendering the middle members.)</li>
+          <li><strong>Do not</strong> close the participant list halfway through.</li>
+          <li><strong>Do not</strong> refresh or close the WhatsApp Web tab while collection is active.</li>
+        </ul>
+
+        <div class="callout warning">
+          <span class="callout-title">Warning about the member count</span>
+          Reaching the bottom is important, but the displayed group member count (such as &ldquo;120 members&rdquo;) is <strong>only a reference</strong>. It is not mathematical proof that every single participant was captured.
+        </div>
+
+        <h3>Action 4 &mdash; Finish Collection</h3>
+        <ol>
+          <li>After reaching the bottom of the participant list, click the <strong>WhatsApp Participant Manager</strong> icon to reopen the extension.</li>
+          <li>Go to the <strong>Collection</strong> tab.</li>
+          <li>Click <strong>Finish Collection &amp; Save Results</strong>.</li>
+          <li>Wait a moment for the status to change to <strong>Results saved</strong> (or <strong>Review needed</strong>).</li>
+          <li>Open the <strong>Dashboard</strong> tab to review your participant counts and any warnings.</li>
+        </ol>
+        <p>
+          Clicking <strong>Finish Collection &amp; Save Results</strong> stops active collection, performs a final scan of the visible rows, reconciles duplicates, and saves your completed session locally in Chrome.
+        </p>
+
+        <div class="callout danger">
+          <span class="callout-title">Do not close or refresh WhatsApp before finishing</span>
+          Simply closing the extension popup does <strong>not</strong> finish collection. While collection is active, the list is held in the WhatsApp tab's memory. Refreshing or closing that tab before clicking <strong>Finish Collection &amp; Save Results</strong> can lose the active collection.
+        </div>
+      </section>
+
+      <!-- SECTION 5: GOOGLE CONTACTS -->
+      <section id="google-contacts">
+        <h2>5. Google Contacts: Importing and Finding Phone Numbers</h2>
+
+        <h3>5.1 Why import Google Contacts?</h3>
+        <p>
+          Some WhatsApp participants appear by their saved contact name instead of showing a phone number. For example, WhatsApp might show <code>John Peter</code> instead of <code>+91 98765 43210</code>.
+        </p>
+        <p>
+          The extension cannot retrieve a phone number that WhatsApp hides. However, if <em>John Peter</em> is already saved in your Google Contacts, the extension can compare the participant's name against a contact file you export from Google Contacts.
+        </p>
+
+        <h3>5.2 How to export Google Contacts</h3>
+        <ol>
+          <li>Open <code>https://contacts.google.com/</code> in a <strong>desktop web browser</strong> (such as Google Chrome).</li>
+          <li>Sign in to the correct Google Account that holds your contacts.</li>
+          <li>Select the contacts needed for your event:
+            <ul>
+              <li><strong>One individual contact:</strong> Hover over the contact's row and tick its checkbox.</li>
+              <li><strong>Multiple selected contacts:</strong> Tick the checkboxes next to each person you want to include.</li>
+              <li><strong>All contacts:</strong> Do not select individual checkboxes, or choose <strong>All contacts</strong> inside the Export dialog.</li>
+              <li><strong>Contacts belonging to a label:</strong> Click the label name in the left sidebar first (e.g., <em>Faculty</em> or <em>AI Workshop</em>), then export that label.</li>
+            </ul>
+          </li>
+          <li>Locate <strong>Export</strong>. Depending on the current Google Contacts layout and your selection, it appears in the left menu under <strong>Fix &amp; manage &rarr; Export</strong>, or in the top-right <strong>More actions</strong> (three-dot) menu.</li>
+          <li>Choose <strong>Google CSV</strong> as the export format (do <em>not</em> choose <em>Outlook CSV</em> or <em>vCard</em>).</li>
+          <li>Click <strong>Export</strong>.</li>
+          <li>Locate the downloaded <code>contacts.csv</code> file in your computer's <em>Downloads</em> folder.</li>
+        </ol>
+        <div class="callout warning">
+          <span class="callout-title">Google CSV vs Outlook CSV vs vCard (.vcf)</span>
+          <ul>
+            <li><strong>Google CSV (Required):</strong> Preserves Google's full name fields, labels, and multiple numbered phone columns.</li>
+            <li><strong>Outlook CSV:</strong> Uses different column headers designed for Microsoft Outlook and is not recommended.</li>
+            <li><strong>vCard (<code>.vcf</code>):</strong> Used by mobile phones and Apple Contacts. The Google Contacts mobile app often offers <code>.vcf</code> instead of Google CSV, so always export from a <strong>desktop web browser</strong>.</li>
+          </ul>
+          <p style="margin-bottom:0;">Do <strong>not</strong> open and re-save <code>contacts.csv</code> in Excel before importing it, as Excel can alter phone number formatting.</p>
+        </div>
+
+        <h3>5.3 Understanding Google CSV &amp; importing into the extension</h3>
+        <p>A Google Contacts CSV file can contain columns such as <code>First Name</code>, <code>Middle Name</code>, <code>Last Name</code>, <code>Nickname</code>, <code>File As</code>, <code>Organization Name</code>, <code>E-mail 1 - Value</code>, <code>Phone 1 - Label</code>, <code>Phone 1 - Value</code>, <code>Phone 2 - Label</code>, <code>Phone 2 - Value</code>, and more.</p>
+        <p>
+          <strong>One person stays one contact:</strong> Even if a person has three phone numbers—for example, <strong>John Michael Peter</strong> with <em>Mobile</em> (<code>+91 9876543210</code>), <em>Home</em> (<code>+91 9123456780</code>), and <em>Work</em> (<code>+91 9988776655</code>)—they remain <strong>one contact with three available numbers</strong>, not three separate contacts. The extension joins <code>First Name</code>, <code>Middle Name</code>, and <code>Last Name</code> cleanly into the full name, and uses <code>Nickname</code> and <code>File As</code> as extra matching aliases without altering the person's full name.
+        </p>
+        <ol>
+          <li>Open WhatsApp Web and click the <strong>WhatsApp Participant Manager</strong> extension icon.</li>
+          <li>Click the <strong>Google Contacts</strong> tab.</li>
+          <li>In the Import section, click <strong>Import Google Contacts CSV</strong> (or <strong>Replace Google Contacts CSV</strong> if you already imported a file earlier).</li>
+          <li>Select your downloaded <code>contacts.csv</code> file and click <strong>Open</strong>.</li>
+          <li>Wait for the green confirmation banner and review the summary showing:
+            <ul>
+              <li>Total contacts imported and the filename</li>
+              <li>Contacts with phone numbers and total phone numbers extracted</li>
+              <li>Contacts with multiple phone numbers</li>
+              <li>Contacts without phone numbers</li>
+            </ul>
+          </li>
+        </ol>
+        <p>
+          <strong>Updating contacts later:</strong> Importing a newer CSV <strong>replaces</strong> the previously imported contacts list in the extension's local storage. If you already finished collecting a group, matching runs automatically on import (or click <strong>Re-run Contact Matching</strong> on the <strong>Collection</strong> tab). If an import fails, verify that the file is a genuine <code>.csv</code> exported as <strong>Google CSV</strong> (not <code>.vcf</code> or <code>.xlsx</code>).
+        </p>
+
+        <div class="callout tip">
+          <span class="callout-title">CSV snapshot only &mdash; not a live Google sync</span>
+          The extension imports a local CSV snapshot and stores it inside Chrome on your computer. It does <strong>not</strong> connect to your Google account and does <strong>not</strong> continuously synchronise with Google Contacts.
+        </div>
+
+        <h3>5.4 How does contact matching work?</h3>
+        <p>The extension checks each name-only participant against your imported contacts in four cautious steps:</p>
+        <ol>
+          <li><strong>Exact match:</strong> The names match character for character (e.g., <code>John Peter</code> matches <code>John Peter</code>).</li>
+          <li><strong>Case-insensitive match:</strong> The names match when ignoring capital letters (e.g., <code>JOHN PETER</code> matches <code>John Peter</code>).</li>
+          <li><strong>Normalised match:</strong> The names match after ignoring extra spaces or punctuation (e.g., <code>John  Peter.</code> matches <code>John Peter</code>).</li>
+          <li><strong>Fuzzy suggestions:</strong> Similar-looking names (72% or higher similarity).</li>
+        </ol>
+        <p>
+          <strong>Important safety rule:</strong> Fuzzy suggestions are <strong>never</strong> automatically accepted. Also, if multiple Google Contacts match the same name, or one contact has multiple phone numbers, the extension sends the record to <strong>Review Matches</strong> so you can decide. It will never guess or overwrite an existing verified WhatsApp phone number.
+        </p>
+
+        <h3>5.5 How to review matches and add phone numbers manually</h3>
+        <p>Open the <strong>Review Matches</strong> tab whenever the amber badge shows items needing attention, or whenever you want to fill in missing phone numbers.</p>
+        <p>For each person listed, you have three options:</p>
+        <ul>
+          <li><strong>Select a suggested Google Contact &amp; phone number</strong> from the dropdown list (each option shows the contact name, phone label such as <em>Mobile</em>, <em>Home</em>, or <em>Work</em>, and the number), then click <strong>Accept Selected Match</strong>.</li>
+          <li><strong>Enter a phone number manually</strong> into the text box, then click <strong>Save Manual Number</strong>.</li>
+          <li><strong>Leave Unmatched</strong> if you are unsure which number belongs to that person.</li>
+        </ul>
+
+        <p><strong>Worked Example 1 (Choosing from multiple phone numbers):</strong></p>
+        <table>
+          <thead>
+            <tr><th>Participant in WhatsApp</th><th>Google Contact Found</th><th>Your Steps</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>John Peter</strong> (no visible number)</td>
+              <td>
+                <strong>John Michael Peter</strong><br />
+                &bull; <code>Mobile</code> &mdash; +91 9876543210<br />
+                &bull; <code>Home</code> &mdash; +91 9123456780
+              </td>
+              <td>
+                1. Open the <strong>Review Matches</strong> tab.<br />
+                2. Find <strong>John Peter</strong>.<br />
+                3. Open the <strong>Suggested Google Contacts</strong> dropdown.<br />
+                4. Select <code>John Michael Peter &mdash; Mobile: +91 9876543210</code> (or Home).<br />
+                5. Click <strong>Accept Selected Match</strong>.<br />
+                6. Check the updated status and counts on <strong>Dashboard</strong>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p><strong>Worked Example 2 (Manual entry):</strong></p>
+        <p>
+          If a participant is not in your Google Contacts, but you have their verified phone number from an official registration form, type it into the manual number field (for example, <code>+919876543210</code>) and click <strong>Save Manual Number</strong>. Always verify the number before saving—never guess or invent a phone number.
+        </p>
+        <p>
+          Every phone number in your report tracks its source: <code>WhatsApp</code>, <code>Google Contacts</code>, <code>Manual</code>, or <code>None</code>.
+        </p>
+      </section>
+
+      <!-- SECTION 6: UNDERSTANDING THE EXCEL REPORT -->
+      <section id="excel-report">
+        <h2>6. Understanding the Excel Report</h2>
+        <p>
+          When you download the Excel Report (<code>.xlsx</code>), it opens as a workbook containing <strong>six organised sheets</strong> (tabs at the bottom of Excel). Here is what each sheet means:
+        </p>
+
+        <h3>6.1 Summary</h3>
+        <p>Gives you an at-a-glance overview of the collection:</p>
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>What It Means</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Report Generated</strong></td><td>The date and time you downloaded the Excel file.</td></tr>
+            <tr><td><strong>Group Name</strong></td><td>The WhatsApp group title captured during collection.</td></tr>
+            <tr><td><strong>Reference Group Member Count</strong></td><td>The member count shown in WhatsApp's Group Info (reference only, not proof of completeness).</td></tr>
+            <tr><td><strong>Participants Collected</strong></td><td>Total unique participant rows saved after duplicate cleanup.</td></tr>
+            <tr><td><strong>Numbers Collected from WhatsApp</strong></td><td>Members whose phone numbers were visibly displayed by WhatsApp Web.</td></tr>
+            <tr><td><strong>Numbers Matched via Google Contacts</strong></td><td>Members whose phone numbers were found through confirmed Google Contacts matches.</td></tr>
+            <tr><td><strong>Numbers Entered Manually</strong></td><td>Members whose numbers you typed in manually on the Review Matches tab.</td></tr>
+            <tr><td><strong>Names Still Missing Numbers</strong></td><td>Members who still do not have a phone number. (High numbers here usually mean many members are saved contacts and Google Contacts has not been imported yet.)</td></tr>
+            <tr><td><strong>Administrators</strong></td><td>Members who had the <code>Group admin</code> marker visible in WhatsApp.</td></tr>
+            <tr><td><strong>Records Requiring Review</strong></td><td>Members flagged for manual confirmation in Review Matches.</td></tr>
+            <tr><td><strong>Completeness Warning</strong></td><td>Reminds you whether collected rows are fewer than the reference count or why the count is only a reference.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>6.2 All Participants</h3>
+        <p>This is your main sheet containing every collected participant. Each row has 10 columns:</p>
+        <table>
+          <thead>
+            <tr><th>Column</th><th>Explanation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>WhatsApp Display Name</strong></td><td>The primary name shown for the participant in WhatsApp.</td></tr>
+            <tr><td><strong>Phone Number</strong></td><td>The resolved phone number (stored as text so the leading <code>+</code> sign is never lost).</td></tr>
+            <tr><td><strong>Secondary Text</strong></td><td>Additional text shown beneath or beside the participant's name in WhatsApp (such as status/about text).</td></tr>
+            <tr><td><strong>Admin Status</strong></td><td><code>Admin</code> if WhatsApp showed the Group admin badge, otherwise <code>Member</code>.</td></tr>
+            <tr><td><strong>Number Available</strong></td><td><code>Yes</code> if a phone number is present, otherwise <code>No</code>.</td></tr>
+            <tr><td><strong>Number Source</strong></td><td>Where the number came from: <code>WhatsApp</code>, <code>Google Contacts</code>, <code>Manual</code>, or <code>None</code>.</td></tr>
+            <tr><td><strong>Contact Match Status</strong></td><td>Whether matching was <code>Not Needed</code>, <code>Matched</code>, <code>Confirmed</code>, <code>Manual Entry</code>, <code>Unmatched</code>, or needs review.</td></tr>
+            <tr><td><strong>Matched Google Contact Name</strong></td><td>The name from your Google Contacts CSV if matched.</td></tr>
+            <tr><td><strong>Match Type</strong></td><td>How it matched (<code>Direct WhatsApp</code>, <code>Exact</code>, <code>Case-Insensitive</code>, <code>Normalized</code>, <code>Fuzzy Suggestion</code>, <code>Manual</code>, or <code>None</code>).</td></tr>
+            <tr><td><strong>Review Required</strong></td><td><code>Yes</code> if the record still needs your attention in Review Matches; otherwise <code>No</code>.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout warning">
+          <span class="callout-title">Important note about &ldquo;Secondary Text&rdquo;</span>
+          <strong>Secondary Text is not a second person's name.</strong> It is simply extra text WhatsApp displays beneath or alongside a participant's display name (such as their WhatsApp bio/status or a secondary label). Do not treat Secondary Text as another participant record.
+        </div>
+
+        <h3>6.3 Missing Numbers</h3>
+        <p>
+          Lists only the participants who currently have no phone number (<code>Number Available = No</code>). Appearing here does <strong>not</strong> mean collection failed—it usually means the person is a saved contact whose number WhatsApp hides. You can import a Google Contacts CSV or enter verified numbers in <strong>Review Matches</strong>, or leave numbers blank when unknown. <strong>Never invent phone numbers.</strong>
+        </p>
+
+        <h3>6.4 Administrators</h3>
+        <p>
+          Lists participants whose <code>Group admin</code> status was detectable in WhatsApp. This helps event coordinators identify who manages the WhatsApp group, though it does not automatically list all college officials or faculty organisers if they are not group admins.
+        </p>
+
+        <h3>6.5 Review Required</h3>
+        <p>
+          Lists participants that still have <code>Review Required = Yes</code>. A record appears here when:
+        </p>
+        <ul>
+          <li>Multiple Google Contacts have the same or very similar names.</li>
+          <li>One Google Contact has multiple phone numbers.</li>
+          <li>Only a fuzzy (similar-spelling) match was found and needs your confirmation.</li>
+          <li>Two or more WhatsApp rows share the exact same display name, creating ambiguity.</li>
+        </ul>
+        <p>
+          This sheet is a <strong>to-do list for attention, not an error list</strong>. Resolve these items in the extension's <strong>Review Matches</strong> tab before preparing your final report whenever possible.
+        </p>
+
+        <h3>6.6 Matching Results</h3>
+        <p>
+          Focuses specifically on participants whose numbers were <strong>not</strong> directly visible in WhatsApp (i.e., records involving Google Contacts matching, manual entry, or still unmatched). Columns are: <code>WhatsApp Display Name</code>, <code>Matched Google Contact Name</code>, <code>Match Type</code>, <code>Contact Match Status</code>, <code>Resolved Phone Number</code>, <code>Number Source</code>, and <code>Review Required</code>.
+        </p>
+        <p>
+          A confirmed match shows <code>Contact Match Status = Matched</code> or <code>Confirmed</code> with <code>Review Required = No</code>. Unresolved items show <code>Review Required = Yes</code> or <code>Number Source = None</code>.
+        </p>
+
+        <h3>6.7 Quick Reference: How Every Participant Case Appears</h3>
+        <p>The table below summarises how each real-world participant case is labelled across the extension and the 6 Excel sheets:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Participant Scenario</th>
+              <th>Number Source</th>
+              <th>Contact Match Status</th>
+              <th>Review Required?</th>
+              <th>Excel Sheets Where It Appears</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Unsaved contact with visible WhatsApp number</td>
+              <td><code>WhatsApp</code></td>
+              <td><code>Not Needed</code></td>
+              <td>No</td>
+              <td>Summary, All Participants</td>
+            </tr>
+            <tr>
+              <td>Saved contact, exact 1-to-1 Google match (1 phone)</td>
+              <td><code>Google Contacts</code></td>
+              <td><code>Matched</code></td>
+              <td>No</td>
+              <td>Summary, All Participants, Matching Results</td>
+            </tr>
+            <tr>
+              <td>Saved contact, multiple Google Contacts match</td>
+              <td><code>None</code> (until reviewed)</td>
+              <td><code>Multiple Matches (Review)</code></td>
+              <td><strong>Yes</strong></td>
+              <td>Summary, All Participants, Missing Numbers, Review Required, Matching Results</td>
+            </tr>
+            <tr>
+              <td>Saved contact, 1 Google Contact with 2+ numbers</td>
+              <td><code>None</code> (until reviewed)</td>
+              <td><code>Multiple Numbers (Review)</code></td>
+              <td><strong>Yes</strong></td>
+              <td>Summary, All Participants, Missing Numbers, Review Required, Matching Results</td>
+            </tr>
+            <tr>
+              <td>Saved contact, only fuzzy match (&ge; 72% similar)</td>
+              <td><code>None</code> (until reviewed)</td>
+              <td><code>Suggested (Review)</code></td>
+              <td><strong>Yes</strong></td>
+              <td>Summary, All Participants, Missing Numbers, Review Required, Matching Results</td>
+            </tr>
+            <tr>
+              <td>Saved contact, no Google Contact match</td>
+              <td><code>None</code></td>
+              <td><code>Unmatched</code></td>
+              <td>No (editable in Review)</td>
+              <td>Summary, All Participants, Missing Numbers, Matching Results</td>
+            </tr>
+            <tr>
+              <td>Same person seen once name-only &amp; once with phone</td>
+              <td><code>WhatsApp</code></td>
+              <td><code>Not Needed</code> (merged)</td>
+              <td>No</td>
+              <td>Summary, All Participants (single merged row)</td>
+            </tr>
+            <tr>
+              <td>Two people with same name &amp; 2 different phones</td>
+              <td><code>WhatsApp</code> (both)</td>
+              <td><code>Not Needed</code> (both kept)</td>
+              <td>No</td>
+              <td>Summary, All Participants (both rows preserved)</td>
+            </tr>
+            <tr>
+              <td>Ambiguous duplicate name (e.g. 2 phones + 1 name-only)</td>
+              <td>Preserved per row</td>
+              <td><code>Ambiguous Duplicate Name (Review)</code></td>
+              <td><strong>Yes</strong></td>
+              <td>Summary, All Participants, Review Required (+ Missing Numbers if name-only)</td>
+            </tr>
+            <tr>
+              <td>Manually entered phone in Review Matches</td>
+              <td><code>Manual</code></td>
+              <td><code>Manual Entry</code></td>
+              <td>No</td>
+              <td>Summary, All Participants, Matching Results</td>
+            </tr>
+            <tr>
+              <td>Explicitly left unmatched in Review Matches</td>
+              <td><code>None</code></td>
+              <td><code>Rejected / Unmatched</code></td>
+              <td>No</td>
+              <td>Summary, All Participants, Missing Numbers, Matching Results</td>
+            </tr>
+            <tr>
+              <td>Group Administrator</td>
+              <td>Any of the above</td>
+              <td>Any of the above</td>
+              <td>Per above</td>
+              <td>Also listed in Administrators</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECTION 7: OFFICIAL EVENT REPORT -->
+      <section id="official-report">
+        <h2>7. How to Turn the Excel Output into an Official Event Report</h2>
+        <p>
+          The extension produces an organised data workbook—it does <strong>not</strong> automatically generate an institutionally approved attendance register or official college document. Follow these steps to prepare a clean event report:
+        </p>
+        <ol>
+          <li><strong>Finish the collection:</strong> Scroll completely through the WhatsApp list and click <strong>Finish Collection &amp; Save Results</strong>.</li>
+          <li><strong>Import contacts (optional):</strong> Import your Google Contacts CSV if you have saved-contact numbers to fill in.</li>
+          <li><strong>Review matches:</strong> Open <strong>Review Matches</strong> and resolve every record you can verify.</li>
+          <li><strong>Check Missing Numbers:</strong> Look at the <em>Missing Numbers</em> sheet. Add numbers only if you can verify them from reliable records.</li>
+          <li><strong>Inspect All Participants:</strong> Check for missing numbers, incorrect matches, admin status, or unresolved review flags. Remember: two different people can share the same name—never merge two rows just because their names match.</li>
+          <li><strong>Prepare a working event list:</strong> Open the <code>.xlsx</code> file in Microsoft Excel, LibreOffice Calc, or Google Sheets. Save a separate working copy (for example, <code>Workshop_Working_List.xlsx</code>) and use Excel's built-in filter arrows on Row 1 to sort or filter.</li>
+          <li><strong>Create the official report:</strong> Copy the verified names and phone numbers into your college's prescribed report template. For example, an official event register often includes columns like:
+            <ul>
+              <li>Serial Number (S.No.)</li>
+              <li>Participant Name</li>
+              <li>Contact Number</li>
+              <li>Department</li>
+              <li>Year / Class</li>
+              <li>Registration Status</li>
+              <li>Remarks</li>
+            </ul>
+            <em>(Note: The extension does not collect Department, Year/Class, Registration Status, or Remarks—you add those from your college's event records.)</em>
+          </li>
+          <li><strong>Verify before circulation:</strong> Check your final list against official event registration forms or attendance sheets before sharing or submitting it. Being in a WhatsApp group is not proof of event registration or attendance.</li>
+        </ol>
+      </section>
+
+      <!-- SECTION 8: DOWNLOADING REPORTS -->
+      <section id="downloading">
+        <h2>8. How to Download the Reports</h2>
+        <ol>
+          <li>Open the <strong>WhatsApp Participant Manager</strong> extension.</li>
+          <li>Click the <strong>Export Reports</strong> tab.</li>
+          <li>Check the <strong>Pre-Export Checklist</strong> (note: you can still export even if some numbers are missing).</li>
+          <li>Click <strong>Download Excel Report (.xlsx)</strong> (or <strong>Download Clean CSV (.csv)</strong>).</li>
+          <li>Wait for Chrome to finish downloading the file.</li>
+          <li>Open your computer's <strong>Downloads</strong> folder and open the file in Microsoft Excel, LibreOffice Calc, or Google Sheets.</li>
+        </ol>
+
+        <table>
+          <thead>
+            <tr><th>Export Option</th><th>What It Contains &amp; When to Use It</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Download Excel Report (.xlsx)</strong></td>
+              <td>Contains all <strong>6 organised sheets</strong> with headers, filters, and colour highlights. <strong>Best for reviewing participants and preparing college event reports.</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Download Clean CSV (.csv)</strong></td>
+              <td>Contains a single flat table (same columns as <em>All Participants</em>). Best for simple data transfer into other software tools. It is not equivalent to the 6-sheet Excel workbook.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Tip:</strong> Rename your downloaded file right away (for example, <code>AI_Workshop_Nov2026_Participants.xlsx</code>) and keep a backup copy before editing.
+        </p>
+      </section>
+
+      <!-- SECTION 9: DUPLICATES -->
+      <section id="duplicates">
+        <h2>9. Understanding Duplicates and Same-Name Participants</h2>
+        <p>
+          Because WhatsApp Web replaces rows on screen while you scroll, the same person can be seen more than once. The extension automatically merges clear duplicates (for example, if the exact same single person appears once with a number and once without).
+        </p>
+        <p>
+          However, <strong>two different people can share the exact same name</strong>:
+        </p>
+        <table>
+          <thead>
+            <tr><th>WhatsApp Display Name</th><th>Phone Number</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Arun Kumar</td><td>+91 90000 11111</td><td>Person A</td></tr>
+            <tr><td>Arun Kumar</td><td>+91 90000 22222</td><td>Person B (different person!)</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Because phone numbers are much stronger identifiers than names, the extension <strong>never merges</strong> two records that have different phone numbers. When the same name appears multiple times in an ambiguous way, the extension flags those records for <strong>Review Required</strong> rather than silently merging them. Appearing in <em>Review Required</em> is a protective safety check, not necessarily an error.
+        </p>
+      </section>
+
+      <!-- SECTION 10: PRIVACY & DATA STORAGE -->
+      <section id="privacy">
+        <h2>10. Privacy, Data Storage and Deleting Extension Data</h2>
+        <ul>
+          <li><strong>Works locally in your browser:</strong> All collection, contact matching, and Excel/CSV generation happen inside Chrome on your computer. There is no external server, no analytics, and no telemetry.</li>
+          <li><strong>Collects only what you initiate:</strong> When you click <strong>Start Collecting Participants</strong>, the extension reads only the open WhatsApp group participant list. It cannot retrieve hidden phone numbers that WhatsApp does not display, and it does not read unrelated chats.</li>
+          <li><strong>User-selected CSV snapshot:</strong> Imported Google Contacts come solely from the <code>.csv</code> file you choose. The extension never connects to or syncs with your Google account.</li>
+          <li><strong>Local retention for convenience:</strong> Imported contacts and completed sessions are saved in Chrome's local extension storage (<code>chrome.storage.local</code>) so closing the popup does not lose your work before you export.</li>
+          <li><strong>Independent files and browser caches:</strong> Downloaded <code>.xlsx</code> and <code>.csv</code> files live in your Downloads folder and must be deleted by you. Chrome and WhatsApp Web manage their own browser caches independently—the extension cannot clear Chrome's or WhatsApp's cache.</li>
+        </ul>
+
+        <h3>Where Data Is Held &amp; When It Is Removed</h3>
+        <table>
+          <thead>
+            <tr><th>Data</th><th>Where It Is Held</th><th>When It Is Removed</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Active collection</strong></td>
+              <td>Extension memory inside the active WhatsApp Web tab</td>
+              <td>When you click <strong>Finish Collection &amp; Save Results</strong>, click <strong>Clear Current / Saved Session</strong>, click <strong>Clear All Extension Data</strong>, or close/refresh that WhatsApp tab</td>
+            </tr>
+            <tr>
+              <td><strong>Imported Google Contacts</strong></td>
+              <td>Extension local storage (<code>chrome.storage.local</code>)</td>
+              <td>When you click <strong>Clear Imported Contacts</strong>, replace it with a newer CSV, or click <strong>Clear All Extension Data</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Completed sessions</strong></td>
+              <td>Extension local storage (<code>chrome.storage.local</code>)</td>
+              <td>When you click <strong>Clear Current / Saved Session</strong> or <strong>Clear All Extension Data</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Generated Excel / CSV</strong></td>
+              <td>Your computer's Downloads folder (or wherever you saved it)</td>
+              <td>When you delete the downloaded file yourself</td>
+            </tr>
+            <tr>
+              <td><strong>Browser / WhatsApp cache</strong></td>
+              <td>Controlled by Google Chrome and WhatsApp Web</td>
+              <td>Managed separately by Chrome and WhatsApp Web</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>How to Delete Extension-Owned Data</h3>
+        <p>Open the <strong>Dashboard</strong> tab and scroll to <strong>Data Management</strong> (every button requires two clicks to prevent accidental deletion):</p>
+        <ul>
+          <li><strong>Clear Current / Saved Session:</strong> Clears the active collection in the current WhatsApp tab and deletes the saved participant session.</li>
+          <li><strong>Clear Imported Contacts:</strong> Deletes your locally stored Google Contacts list (also available on the <strong>Google Contacts</strong> tab).</li>
+          <li><strong>Clear All Extension Data:</strong> Deletes all saved sessions, imported contacts, and active tab collection, verifies extension storage is empty, and resets all Dashboard counts to zero.</li>
+        </ul>
+
+        <div class="callout warning">
+          <span class="callout-title">Responsible use of personal information</span>
+          Participant names and phone numbers are personal information. Storing data locally does not automatically make every use appropriate. Please ensure you:
+          <ul>
+            <li>Have a legitimate educational or administrative reason to collect the list.</li>
+            <li>Follow applicable privacy laws and your college's data-handling policies.</li>
+            <li>Use the information only for the intended event or administrative purpose.</li>
+            <li>Avoid unnecessary redistribution, and verify recipients before emailing or sharing the workbook.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 11: TROUBLESHOOTING -->
+      <section id="troubleshooting">
+        <h2>11. Troubleshooting</h2>
+        <table>
+          <thead>
+            <tr><th>Problem</th><th>What You See / Why It Happens</th><th>What You Should Do</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Extension icon is missing</strong></td>
+              <td>You installed the extension, but don't see its icon in the Chrome toolbar.</td>
+              <td>Click the <strong>puzzle-piece</strong> icon in Chrome's top-right toolbar and click the <strong>Pin</strong> icon next to WhatsApp Participant Manager.</td>
+            </tr>
+            <tr>
+              <td><strong>WhatsApp Web is not open or not logged in</strong></td>
+              <td>Extension shows an &ldquo;Open web.whatsapp.com&rdquo; warning or WhatsApp Web shows a QR code.</td>
+              <td>Make sure your currently focused Chrome tab is <code>https://web.whatsapp.com/</code>, scan the QR code using WhatsApp on your phone (<em>Linked Devices</em>), and wait for your chats to load.</td>
+            </tr>
+            <tr>
+              <td><strong>Participant dialog not found</strong></td>
+              <td>Clicking Start shows an error saying the participant dialog was not found.</td>
+              <td>Open the group &rarr; click the group name at the top &rarr; click <strong>X members</strong> so the participant list is open on screen, then try again.</td>
+            </tr>
+            <tr>
+              <td><strong>Collection count is not increasing</strong></td>
+              <td>You scrolled, but the number captured stays the same.</td>
+              <td>Make sure the status badge says <strong>Collecting participants</strong>. Scroll more slowly over the participant list itself.</td>
+            </tr>
+            <tr>
+              <td><strong>Collection appears incomplete</strong></td>
+              <td>Collected count is lower than the group's member count.</td>
+              <td>Start at the top of the list and scroll steadily all the way to the bottom without dragging the scrollbar rapidly.</td>
+            </tr>
+            <tr>
+              <td><strong>Some phone numbers are missing</strong></td>
+              <td>Names appear in the report with blank phone numbers.</td>
+              <td>WhatsApp hides numbers for saved contacts. Import a <strong>Google Contacts CSV</strong> or add verified numbers in <strong>Review Matches</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Google Contacts CSV will not import</strong></td>
+              <td>Error message when selecting your CSV file.</td>
+              <td>Re-export from <code>contacts.google.com</code> choosing <strong>Google CSV</strong> format, and import the file directly without opening/resaving it in Excel.</td>
+            </tr>
+            <tr>
+              <td><strong>Contact matching gives multiple suggestions</strong></td>
+              <td>A participant shows up in Review Matches with several choices.</td>
+              <td>Two contacts share a name or one contact has multiple numbers. Pick the right one and click <strong>Accept Selected Match</strong>, or click <strong>Leave Unmatched</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>A participant has the wrong number</strong></td>
+              <td>A matched number does not belong to that person.</td>
+              <td>Open <strong>Review Matches</strong> (or edit in Excel), enter the verified number or clear it, or re-import an updated Google Contacts CSV and click <strong>Re-run Contact Matching</strong>. Never keep an unverified number.</td>
+            </tr>
+            <tr>
+              <td><strong>Popup closes when clicking WhatsApp</strong></td>
+              <td>The extension window disappears as soon as you click the WhatsApp page.</td>
+              <td>This is normal Chrome behaviour. Collection keeps running in the WhatsApp tab; click the extension icon again when you finish scrolling.</td>
+            </tr>
+            <tr>
+              <td><strong>Active session lost after refreshing WhatsApp</strong></td>
+              <td>Refreshing or closing WhatsApp Web cleared an unfinished collection.</td>
+              <td>Active collection lives in tab memory until you click <strong>Finish Collection &amp; Save Results</strong>. Start again and avoid refreshing until finished.</td>
+            </tr>
+            <tr>
+              <td><strong>Excel file does not open correctly</strong></td>
+              <td>Spreadsheet app shows a warning or formatting issue.</td>
+              <td>Open the <code>.xlsx</code> file in Microsoft Excel, LibreOffice Calc, or Google Sheets. Phone numbers are stored as text to preserve <code>+</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Developer Mode is blocked by institution</strong></td>
+              <td>You cannot turn on Developer mode on a college computer.</td>
+              <td>Contact your college's IT administrator for permission or assistance.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECTION 12: OWNERSHIP, LICENCE & RESPONSIBLE USE -->
+      <section id="ownership-license">
+        <h2>12. Ownership, Licence and Responsible Use</h2>
+        <p>
+          <strong>WhatsApp Participant Manager</strong> is authored and owned by <strong>Timothy</strong> (<strong>Copyright &copy; 2026 Timothy</strong>).
+        </p>
+        <p>
+          The software is distributed under the standard <strong>MIT License</strong>. Under the MIT License, you are free to use, copy, modify, and share the software, provided that the copyright notice and licence notice are retained in copies or substantial portions of the software.
+        </p>
+        <p>
+          As stated in the MIT License, the software is provided <strong>&ldquo;AS IS&rdquo;, without warranty of any kind</strong>. The author does not guarantee that the extension will always work, collect every participant, or produce error-free results.
+        </p>
+        <p>
+          <strong>Responsible use notice (separate from the MIT License):</strong> Users are solely responsible for how they use this tool and how they handle the information they collect. Do not use this tool for unlawful, unauthorised, privacy-invasive, harassing, or fraudulent purposes, and always verify participant data before relying on or sharing it. The author disclaims liability to the fullest extent permitted by applicable law, consistently with the MIT License.
+        </p>
+
+        <h3>Complete MIT License Text</h3>
+        <pre class="license-text">MIT License
+
+Copyright (c) 2026 Timothy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+      </section>
+
+      <!-- SECTION 13 (FINAL SECTION): FUTURE WHATSAPP UPDATES -->
+      <section id="whatsapp-updates">
+        <h2>13. A Note About Future WhatsApp Updates</h2>
+        <div class="callout warning">
+          <span class="callout-title">Important Compatibility Notice</span>
+          <p>
+            WhatsApp Participant Manager relies on the participant information displayed by <strong>WhatsApp Web</strong> in your browser.
+          </p>
+          <p>
+            WhatsApp may change its interface, participant list layout, or underlying webpage structure at any time. If WhatsApp makes such changes, some collection features may stop working until the extension is updated.
+          </p>
+          <p style="margin-bottom:0;">
+            This is an independent tool intended to assist with organising information that is already visible to you. It is <strong>not</strong> an official WhatsApp product and is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 14: GLOSSARY -->
+      <section id="glossary">
+        <h2>14. Glossary of Key Terms</h2>
+        <table>
+          <thead>
+            <tr><th>Term</th><th>Plain-Language Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CSV (Comma-Separated Values)</strong></td>
+              <td>A plain text spreadsheet format (<code>.csv</code>) where each line is a row and columns are separated by commas. Used by Google Contacts for exporting contacts.</td>
+            </tr>
+            <tr>
+              <td><strong>XLSX</strong></td>
+              <td>The standard Microsoft Excel workbook format (<code>.xlsx</code>) supporting multiple sheets, coloured highlights, frozen headers, and text-formatted phone numbers.</td>
+            </tr>
+            <tr>
+              <td><strong>Google Contacts</strong></td>
+              <td>Google's address book service (<code>contacts.google.com</code>), where you can export a <strong>Google CSV</strong> snapshot of your saved contacts.</td>
+            </tr>
+            <tr>
+              <td><strong>Participant Matching</strong></td>
+              <td>The local comparison between WhatsApp display names and your imported Google Contacts (exact, case-insensitive, normalised, and fuzzy suggestions) to help fill in hidden phone numbers.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="manual-footer">
+    <p>
+      Thank God for patience &mdash; built by Timothy. Export lists responsibly. If you use this to spam or hurt
+      anyone, may your Excel formulas forever return <code>#REF!</code>.
+    </p>
+  </footer>
+  <script src="manual-print.js"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WhatsApp Participant Manager</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/icons/icon-32.png" alt="" class="brand-icon" width="28" height="28" />
+        <div class="brand-text">
+          <h1>WhatsApp Participant Manager</h1>
+          <div id="groupLabel" class="subtitle">Local-first participant collection &amp; reporting</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="stateBadge" class="badge ready" role="status" aria-live="polite">Ready</span>
+        <button id="openManualBtn" type="button" class="btn-help" title="Open the complete User Manual in a new tab">
+          Help / Manual
+        </button>
+      </div>
+    </header>
+
+    <!-- 5-Step Guided Workflow Bar -->
+    <nav class="workflow-bar" aria-label="Collection workflow progress">
+      <button type="button" class="wf-step is-current" data-step="1" data-target-tab="collection">
+        <span class="wf-num" aria-hidden="true">1</span>
+        <span class="wf-label">Open Group</span>
+      </button>
+      <span class="wf-sep" aria-hidden="true">&rsaquo;</span>
+      <button type="button" class="wf-step is-upcoming" data-step="2" data-target-tab="collection">
+        <span class="wf-num" aria-hidden="true">2</span>
+        <span class="wf-label">Collect</span>
+      </button>
+      <span class="wf-sep" aria-hidden="true">&rsaquo;</span>
+      <button type="button" class="wf-step is-upcoming" data-step="3" data-target-tab="contacts">
+        <span class="wf-num" aria-hidden="true">3</span>
+        <span class="wf-label">Contacts</span>
+      </button>
+      <span class="wf-sep" aria-hidden="true">&rsaquo;</span>
+      <button type="button" class="wf-step is-upcoming" data-step="4" data-target-tab="review">
+        <span class="wf-num" aria-hidden="true">4</span>
+        <span class="wf-label">Review</span>
+      </button>
+      <span class="wf-sep" aria-hidden="true">&rsaquo;</span>
+      <button type="button" class="wf-step is-upcoming" data-step="5" data-target-tab="export">
+        <span class="wf-num" aria-hidden="true">5</span>
+        <span class="wf-label">Export</span>
+      </button>
+    </nav>
+
+    <nav class="tabs" role="tablist" aria-label="Application sections">
+      <button id="tabBtn-dashboard" class="tab" role="tab" aria-selected="false" aria-controls="tab-dashboard" data-tab="dashboard">Dashboard</button>
+      <button id="tabBtn-collection" class="tab active" role="tab" aria-selected="true" aria-controls="tab-collection" data-tab="collection">Collection</button>
+      <button id="tabBtn-contacts" class="tab" role="tab" aria-selected="false" aria-controls="tab-contacts" data-tab="contacts">Google Contacts</button>
+      <button id="tabBtn-review" class="tab" role="tab" aria-selected="false" aria-controls="tab-review" data-tab="review">
+        Review Matches <span id="reviewPill" class="pill hidden">0</span>
+      </button>
+      <button id="tabBtn-export" class="tab" role="tab" aria-selected="false" aria-controls="tab-export" data-tab="export">Export Reports</button>
+    </nav>
+
+    <main class="main-content">
+      <div id="alertBox" class="alert hidden" role="alert"></div>
+
+      <!-- 1. Dashboard -->
+      <section id="tab-dashboard" class="panel" role="tabpanel" aria-labelledby="tabBtn-dashboard">
+        <div class="section-header">
+          <h2>Session Overview</h2>
+          <p class="section-desc">Check what has been collected, how many phone numbers are available, and what to do next.</p>
+        </div>
+
+        <div class="next-action-card">
+          <div class="next-action-body">
+            <div class="next-action-eyebrow">Recommended Next Step</div>
+            <div id="dashNextTitle" class="next-action-title">Open WhatsApp Web first</div>
+            <p id="dashNextDesc" class="next-action-desc">Open web.whatsapp.com, open your group's Participants list, and start collection.</p>
+          </div>
+          <button id="dashNextBtn" type="button" class="btn primary small">Go to Collection</button>
+        </div>
+
+        <div class="grid-metrics">
+          <div class="card">
+            <div class="card-label">Participants Collected</div>
+            <div id="mTotal" class="card-value">0</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Phone Numbers Available</div>
+            <div id="mAvailable" class="card-value accent-green">0</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Names Still Need Numbers</div>
+            <div id="mMissing" class="card-value accent-rose">0</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Administrators</div>
+            <div id="mAdmins" class="card-value">0</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Contacts Matched</div>
+            <div id="mMatched" class="card-value accent-blue">0</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Matches Needing Review</div>
+            <div id="mReview" class="card-value accent-amber">0</div>
+          </div>
+        </div>
+
+        <div class="info-box" id="completenessBox">
+          <div class="info-title">Completeness &amp; Reference Group Count</div>
+          <p class="info-body">
+            Reference group member count: <strong id="refCount">Unknown</strong>.
+            <span id="completenessText">Open a group's participant list on WhatsApp Web and start collection.</span>
+          </p>
+        </div>
+
+        <div class="danger-zone">
+          <div class="danger-zone-label">Data Management (Extension-Owned Data Only &mdash; click twice to confirm)</div>
+          <div class="row-actions">
+            <button id="dashClearSessionBtn" type="button" class="btn secondary">Clear Current / Saved Session</button>
+            <button id="dashClearContactsBtn" type="button" class="btn secondary">Clear Imported Contacts</button>
+            <button id="dashClearAllBtn" type="button" class="btn danger-outline">Clear All Extension Data</button>
+          </div>
+          <p class="info-body" style="margin-top: 8px; font-size: 12px; color: var(--text-muted);">
+            Clears extension-owned data only (active tab collection on the current WhatsApp tab, saved sessions, and imported contacts). Downloaded Excel/CSV files and Chrome/WhatsApp Web caches are managed separately.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Collection (Central Starting Point) -->
+      <section id="tab-collection" class="panel active" role="tabpanel" aria-labelledby="tabBtn-collection">
+        <div class="collection-hero">
+          <div class="section-header" style="margin-bottom: 0;">
+            <h2>Collect Participants</h2>
+            <p class="section-desc">Open the group's Participants list in WhatsApp Web, start collection, scroll top to bottom, then finish.</p>
+          </div>
+          <button id="howItWorksBtn" type="button" class="btn-how-it-works" aria-haspopup="dialog" aria-controls="howItWorksModal">
+            Why Scroll?
+          </button>
+        </div>
+
+        <!-- Contextual Guidance Banner -->
+        <div id="contextualGuide" class="contextual-banner" role="status" aria-live="polite">
+          <div id="contextualGuideTitle" class="contextual-title">Open the group's Participants list first</div>
+          <p id="contextualGuideText" class="contextual-text">
+            In WhatsApp Web, open a group, click its name at the top, and click the members count (e.g., &ldquo;120 members&rdquo;).
+          </p>
+          <div id="contextualGuideActions" class="contextual-actions hidden">
+            <button id="contextualNextBtn" type="button" class="btn primary small">Next Step</button>
+            <button id="contextualAltBtn" type="button" class="btn secondary small hidden">Alternative</button>
+          </div>
+        </div>
+
+        <!-- Action Buttons with Clear Descriptions -->
+        <div class="action-grid">
+          <div class="action-card">
+            <button id="startBtn" type="button" class="btn primary full-width">Start Collecting Participants</button>
+            <div class="action-help">Begins reading the currently open WhatsApp participant list.</div>
+          </div>
+
+          <div class="action-card">
+            <button id="finishBtn" type="button" class="btn full-width" disabled>Finish Collection &amp; Save Results</button>
+            <div class="action-help">Stops collection, checks the final visible entries, and saves the completed session.</div>
+          </div>
+
+          <div class="action-card">
+            <button id="runMatchBtn" type="button" class="btn full-width" disabled>Re-run Contact Matching</button>
+            <div class="action-help">Matches collected names against your imported Google Contacts CSV.</div>
+          </div>
+
+          <div class="action-card">
+            <button id="clearSessionBtn" type="button" class="btn danger-outline full-width" disabled>Clear Session</button>
+            <div class="action-help">Removes the current group's collected participants (click twice to confirm).</div>
+          </div>
+        </div>
+
+        <!-- Compact 4-Action Quick Reference -->
+        <div class="quick-steps-card">
+          <div class="quick-steps-title">The 4 Main Collection Actions</div>
+          <ol class="quick-steps-list">
+            <li><strong>Open the participant list:</strong> Group &rarr; click group name &rarr; click <em>X members</em>. Keep it open.</li>
+            <li><strong>Start Collecting Participants:</strong> Click the button above while the list is open.</li>
+            <li><strong>Scroll steadily from top to bottom:</strong> WhatsApp loads rows only as you scroll. Do not drag the scrollbar fast or refresh the tab.</li>
+            <li><strong>Finish Collection &amp; Save Results:</strong> Reopen this extension when you reach the bottom and click Finish.</li>
+          </ol>
+        </div>
+
+        <div class="muted-box">
+          Active collection is held in the WhatsApp Web tab's memory. Closing or refreshing that tab before clicking <strong>Finish Collection &amp; Save Results</strong> will lose the active collection.
+        </div>
+      </section>
+
+      <!-- 3. Google Contacts -->
+      <section id="tab-contacts" class="panel" role="tabpanel" aria-labelledby="tabBtn-contacts">
+        <div class="section-header">
+          <h2>Google Contacts (Optional CSV Import)</h2>
+          <p class="section-desc">Find phone numbers for saved-contact participants whose numbers are hidden in WhatsApp Web.</p>
+        </div>
+
+        <div class="info-box">
+          <div class="info-title">Local File Import Only &mdash; Not a Live Google Connection</div>
+          <p class="info-body">
+            This reads a <strong>Google CSV</strong> file exported from <strong>contacts.google.com</strong> (Export &rarr; Google CSV).
+            It stays locally in your browser and never connects to your Google account.
+          </p>
+          <p class="info-body" style="margin-top: 6px;">
+            Google Contacts can store multiple numbers for one person. All available numbers are imported so that you can choose the correct one when reviewing a match. <strong>Importing a new CSV replaces the previously imported contacts list.</strong>
+          </p>
+        </div>
+
+        <label class="file-picker" for="contactsFileInput">
+          <span id="contactsPickerTitle" class="file-picker-title">Import Google Contacts CSV</span>
+          <span class="file-picker-sub">Select the .csv file exported from Google Contacts (supports multiple phone numbers per contact)</span>
+          <input type="file" id="contactsFileInput" accept=".csv,text/csv" />
+        </label>
+
+        <div class="stats-line" id="contactsStats">No Google Contacts CSV imported yet.</div>
+
+        <div id="contactsNextWrap" class="next-inline-bar hidden">
+          <span>Your collected participants have been matched against these contacts.</span>
+          <button id="contactsNextBtn" type="button" class="btn primary small">Review Uncertain Matches</button>
+        </div>
+
+        <div class="row-actions">
+          <button id="clearContactsBtn" type="button" class="btn danger-outline" disabled>Clear Imported Contacts</button>
+        </div>
+      </section>
+
+      <!-- 4. Review Matches -->
+      <section id="tab-review" class="panel" role="tabpanel" aria-labelledby="tabBtn-review">
+        <div class="section-header">
+          <h2>Review Uncertain Matches &amp; Missing Numbers</h2>
+          <p class="section-desc">Confirm suggested Google Contacts, enter verified phone numbers manually, or leave unverified people unmatched.</p>
+        </div>
+
+        <div id="reviewSummary" class="stats-line">No records currently require review.</div>
+        <div id="reviewList" class="review-list"></div>
+      </section>
+
+      <!-- 5. Export Reports -->
+      <section id="tab-export" class="panel" role="tabpanel" aria-labelledby="tabBtn-export">
+        <div class="section-header">
+          <h2>Export Reports</h2>
+          <p class="section-desc">Download your collected participant list as a multi-sheet Excel workbook or a simple CSV file.</p>
+        </div>
+
+        <div class="checklist-card">
+          <div class="checklist-title">Pre-Export Checklist</div>
+          <ul class="checklist-items">
+            <li id="chkCollected" class="chk-item is-pending"><span class="chk-dot" aria-hidden="true"></span><span class="chk-text">Collection finished</span></li>
+            <li id="chkContacts" class="chk-item is-pending"><span class="chk-dot" aria-hidden="true"></span><span class="chk-text">Contact matching completed if needed</span></li>
+            <li id="chkReview" class="chk-item is-pending"><span class="chk-dot" aria-hidden="true"></span><span class="chk-text">Review items checked</span></li>
+            <li id="chkMissing" class="chk-item is-pending"><span class="chk-dot" aria-hidden="true"></span><span class="chk-text">Missing numbers inspected</span></li>
+          </ul>
+        </div>
+
+        <div class="export-options">
+          <div class="export-card is-recommended">
+            <div class="export-card-head">
+              <div>
+                <div class="export-card-title">Excel Report (.xlsx)</div>
+                <p class="export-card-desc">Best for reviewing participants and preparing event reports. Includes six organised sheets: Summary, All Participants, Missing Numbers, Administrators, Review Required, and Matching Results.</p>
+              </div>
+              <span class="rec-tag">Recommended</span>
+            </div>
+            <button id="exportXlsxBtn" type="button" class="btn primary full-width" disabled>Download Excel Report (.xlsx)</button>
+          </div>
+
+          <div class="export-card">
+            <div class="export-card-head">
+              <div>
+                <div class="export-card-title">Clean CSV (.csv)</div>
+                <p class="export-card-desc">Best for simple data transfer to other spreadsheet or database tools (single flat table).</p>
+              </div>
+            </div>
+            <button id="exportCsvBtn" type="button" class="btn full-width" disabled>Download Clean CSV (.csv)</button>
+          </div>
+        </div>
+
+        <div class="muted-box">
+          Phone numbers are saved as text so spreadsheet apps preserve leading <code>+</code> signs. You can still export even if some phone numbers remain missing.
+        </div>
+      </section>
+    </main>
+
+    <!-- Quick "Why Scroll?" Modal -->
+    <div id="howItWorksModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="howItWorksTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="howItWorksTitle">Why Must We Scroll Through the List?</h3>
+          <button id="closeHowItWorksBtn" type="button" class="modal-close" aria-label="Close explanation">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="explain-block is-highlight">
+            <h4>WhatsApp Web Uses Virtualized Scrolling</h4>
+            <p>WhatsApp Web does not place every member into the webpage at once. It only displays a small window of rows at a time.</p>
+            <div class="analogy-box">
+              &ldquo;Imagine a long book where only a few pages are placed on your desk at a time. When you finish looking at those pages, they are replaced with the next pages. The extension can only read the pages currently placed on the desk.&rdquo;
+            </div>
+            <ul>
+              <li><strong>Scroll steadily</strong> from top to bottom so every section loads.</li>
+              <li><strong>Do not drag the scrollbar rapidly</strong> &mdash; intermediate rows may be skipped.</li>
+              <li><strong>Do not close the participant list</strong> until you click Finish.</li>
+            </ul>
+          </div>
+
+          <div class="explain-block">
+            <h4>What Information Can Be Collected?</h4>
+            <ul>
+              <li>WhatsApp display names and administrator status (when shown).</li>
+              <li>Phone numbers <strong>only when WhatsApp visibly shows them</strong>.</li>
+              <li>Secondary text shown beneath a name (such as status/about text).</li>
+            </ul>
+            <p>Saved contacts often hide phone numbers in WhatsApp Web. You can optionally import a <strong>Google Contacts CSV</strong> to match them.</p>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <span class="modal-footer-note">Need step-by-step instructions?</span>
+          <div class="modal-footer-actions">
+            <button id="openFullManualBtn" type="button" class="btn primary small">Open Full User Manual</button>
+            <button id="closeHowItWorksFooterBtn" type="button" class="btn secondary small">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
