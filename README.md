@@ -1,9 +1,7 @@
-<div align="center">
-  <img src="extension/icons/icon128.png" alt="WhatsApp Participant Manager Logo" width="96" />
-  <h1>WhatsApp Participant Manager</h1>
-</div>
-
-# WhatsApp Participant Manager
+<h1>
+  <img src="extension/assets/icons/icon-48.png" alt="WhatsApp Participant Manager Logo" width="40" align="absmiddle" />
+  WhatsApp Participant Manager
+</h1>
 
 **A 100% local-first Manifest V3 browser extension to collect, organize, match, and export WhatsApp Web group participants with offline Google Contacts matching and duplicate detection.**
 
